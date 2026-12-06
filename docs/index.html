@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0f1a">
+<title>Digital Studio</title>
+<meta name="description" content="Websites, Instagram post designs and video ads — buy ready-made or request a custom one.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="logo" id="siteName">Digital Studio</div>
+    <nav class="links">
+      <a href="#shop" data-t="nav_shop"></a>
+      <a href="#custom" data-t="nav_custom"></a>
+      <a href="#support" data-t="nav_support"></a>
+      <a href="#track" data-t="nav_track"></a>
+    </nav>
+    <button class="btn sm" id="langBtn"></button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1 data-t="hero_title"></h1>
+    <p data-t="hero_sub"></p>
+    <div class="row">
+      <a class="btn pri" href="#shop" data-t="hero_cta1"></a>
+      <a class="btn" href="#custom" data-t="hero_cta2"></a>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="services">
+    <div class="card service"><div class="ico">🌐</div><h3 data-t="cat_website"></h3><div class="muted" data-t="srv_website"></div></div>
+    <div class="card service"><div class="ico">📸</div><h3 data-t="cat_instagram"></h3><div class="muted" data-t="srv_instagram"></div></div>
+    <div class="card service"><div class="ico">🎬</div><h3 data-t="cat_video"></h3><div class="muted" data-t="srv_video"></div></div>
+  </div>
+
+  <section id="shop">
+    <h2 data-t="shop_title"></h2>
+    <p class="sub" data-t="shop_sub"></p>
+    <div class="tabs" id="tabs"></div>
+    <div class="products" id="products"><div class="muted" data-t="loading"></div></div>
+  </section>
+
+  <section id="custom">
+    <h2 data-t="custom_title"></h2>
+    <p class="sub" data-t="custom_sub"></p>
+    <form class="card" id="customForm">
+      <label class="req" data-t="f_service"></label>
+      <select name="service" required>
+        <option value="website" data-t="cat_website"></option>
+        <option value="instagram" data-t="cat_instagram"></option>
+        <option value="video" data-t="cat_video"></option>
+        <option value="other" data-t="cat_other"></option>
+      </select>
+      <div class="row">
+        <div><label class="req" data-t="f_name"></label><input name="name" required maxlength="100" autocomplete="name"></div>
+        <div><label class="req" data-t="f_email"></label><input name="email" type="email" required maxlength="150" autocomplete="email"></div>
+      </div>
+      <div class="row">
+        <div><label data-t="f_phone"></label><input name="phone" type="tel" maxlength="30" autocomplete="tel"></div>
+        <div><label data-t="f_budget"></label><input name="budget" maxlength="60"></div>
+        <div><label data-t="f_deadline"></label><input name="deadline" type="date"></div>
+      </div>
+      <label class="req" data-t="f_describe"></label>
+      <textarea name="message" required maxlength="4000" data-ph="f_describe_ph"></textarea>
+      <label data-t="f_links"></label>
+      <input name="links" maxlength="500" data-ph="f_links_ph">
+      <p><button class="btn pri" type="submit" data-t="send_request"></button></p>
+    </form>
+  </section>
+
+  <section id="support">
+    <h2 data-t="support_title"></h2>
+    <p class="sub" data-t="support_sub"></p>
+    <div class="two">
+      <div id="faq"></div>
+      <form class="card" id="supportForm">
+        <div class="row">
+          <div><label class="req" data-t="f_name"></label><input name="name" required maxlength="100" autocomplete="name"></div>
+          <div><label class="req" data-t="f_email"></label><input name="email" type="email" required maxlength="150" autocomplete="email"></div>
+        </div>
+        <label data-t="f_phone"></label><input name="phone" type="tel" maxlength="30" autocomplete="tel">
+        <label class="req" data-t="f_message"></label>
+        <textarea name="message" required maxlength="4000"></textarea>
+        <p><button class="btn pri" type="submit" data-t="send"></button></p>
+        <p class="muted" id="contactLine"></p>
+      </form>
+    </div>
+  </section>
+
+  <section id="track">
+    <h2 data-t="track_title"></h2>
+    <p class="sub" data-t="track_sub"></p>
+    <form class="card" id="trackForm">
+      <div class="row">
+        <input name="code" required maxlength="40" data-ph="track_ph" style="direction:ltr">
+        <button class="btn pri" type="submit" style="flex:none" data-t="track_btn"></button>
+      </div>
+      <div id="trackOut"></div>
+    </form>
+  </section>
+</main>
+
+<footer><div class="wrap"><span id="copy"></span></div></footer>
+
+<div class="modal" id="orderModal">
+  <form class="card" id="orderForm">
+    <h3 id="orderTitle"></h3>
+    <div class="muted" id="orderPrice"></div>
+    <div class="row">
+      <div><label class="req" data-t="f_name"></label><input name="name" required maxlength="100" autocomplete="name"></div>
+      <div><label class="req" data-t="f_email"></label><input name="email" type="email" required maxlength="150" autocomplete="email"></div>
+    </div>
+    <label class="req" data-t="f_phone"></label><input name="phone" type="tel" required maxlength="30" autocomplete="tel">
+    <label data-t="f_notes"></label><textarea name="message" maxlength="4000" style="min-height:80px"></textarea>
+    <p class="muted" data-t="order_note"></p>
+    <div class="row" style="justify-content:flex-end">
+      <button class="btn ghost" type="button" data-close style="flex:none" data-t="cancel"></button>
+      <button class="btn pri" type="submit" style="flex:none" data-t="confirm_order"></button>
+    </div>
+  </form>
+</div>
+
+<div class="modal" id="doneModal">
+  <div class="card success">
+    <div style="font-size:2.5rem">✅</div>
+    <h3 data-t="done_title"></h3>
+    <p class="muted" data-t="done_sub"></p>
+    <p><span class="code" id="doneCode"></span></p>
+    <button class="btn pri" type="button" data-close data-t="ok"></button>
+  </div>
+</div>
+
+<a class="wa" id="waBtn" target="_blank" rel="noopener" style="display:none" aria-label="WhatsApp">💬</a>
+<div id="toast"></div>
+
+<script type="module">
+import { firebaseConfig, DEFAULT_NOTIFY_EMAIL, SDK } from "./firebase-config.js";
+const { initializeApp } = await import(`${SDK}/firebase-app.js`);
+const { getFirestore, collection, doc, getDoc, addDoc, onSnapshot, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
+
+const db = getFirestore(initializeApp(firebaseConfig));
+
+const D = {
+  nav_shop:["المتجر","Shop"], nav_custom:["اطلب تصميمك","Custom request"], nav_support:["الدعم","Support"], nav_track:["تتبع طلبك","Track order"],
+  hero_title:["مواقع، تصاميم إنستغرام وإعلانات فيديو لمشروعك","Websites, Instagram designs & video ads for your business"],
+  hero_sub:["اشترِ تصميمًا جاهزًا أو صف فكرتك ونحن ننفذها لك. نرد على طلبك بأسرع وقت.","Buy a ready-made design or describe your idea and we'll build it. We reply to every request fast."],
+  hero_cta1:["تصفح المنتجات","Browse products"], hero_cta2:["اطلب تصميمًا خاصًا","Request a custom design"],
+  cat_all:["الكل","All"], cat_website:["مواقع إلكترونية","Websites"], cat_instagram:["تصاميم منشورات إنستغرام","Instagram post designs"], cat_video:["إعلانات فيديو","Video ads"], cat_other:["أخرى","Other"],
+  srv_website:["مواقع جاهزة أو مخصصة، سريعة ومتجاوبة مع الجوال.","Ready-made or custom sites, fast and mobile-friendly."],
+  srv_instagram:["منشورات وقصص بتصميم احترافي يناسب هويتك.","Posts and stories designed to match your brand."],
+  srv_video:["إعلانات فيديو قصيرة لإنستغرام وتيك توك.","Short video ads for Instagram and TikTok."],
+  shop_title:["المتجر","Shop"], shop_sub:["اختر المنتج واطلبه مباشرة، وسنتواصل معك لإتمام الطلب.","Pick a product and order it — we'll contact you to complete it."],
+  loading:["جارٍ التحميل…","Loading…"], no_products:["لا توجد منتجات في هذا القسم حاليًا. يمكنك طلب تصميم خاص.","No products here yet. You can send a custom request."],
+  in_stock:["متوفر: {n}","In stock: {n}"], available:["متوفر","Available"], out_stock:["نفد","Sold out"], order_now:["اطلب الآن","Order now"],
+  custom_title:["اطلب تصميمك الخاص","Request a custom design"], custom_sub:["صف ما تريده بالتفصيل وسيصلنا طلبك فورًا على البريد.","Describe what you want and your request reaches us by email instantly."],
+  f_service:["نوع الخدمة","Service"], f_name:["الاسم","Name"], f_email:["البريد الإلكتروني","Email"], f_phone:["رقم الجوال / واتساب","Phone / WhatsApp"],
+  f_budget:["الميزانية المتوقعة","Expected budget"], f_deadline:["موعد التسليم المطلوب","Wanted by"], f_describe:["وصف الطلب","Describe your request"],
+  f_describe_ph:["مثال: موقع لمطعم بثلاث صفحات، ألوان داكنة، قائمة طعام وحجز طاولات…","e.g. A 3-page restaurant site, dark colours, menu and table booking…"],
+  f_links:["روابط أمثلة أعجبتك (اختياري)","Example links you like (optional)"], f_links_ph:["https://…","https://…"],
+  f_message:["رسالتك","Your message"], f_notes:["ملاحظات (اختياري)","Notes (optional)"],
+  send_request:["إرسال الطلب","Send request"], send:["إرسال","Send"], sending:["جارٍ الإرسال…","Sending…"],
+  support_title:["الدعم الفني وخدمة العملاء","Customer support"], support_sub:["إجابات سريعة للأسئلة الشائعة، أو راسلنا مباشرة.","Quick answers to common questions, or message us directly."],
+  contact_line:["أو تواصل معنا عبر: {c}","Or reach us at: {c}"],
+  track_title:["تتبع طلبك","Track your request"], track_sub:["أدخل رقم الطلب الذي ظهر لك بعد الإرسال.","Enter the request number you got after sending."],
+  track_ph:["رقم الطلب","Request number"], track_btn:["تتبع","Track"], not_found:["لم يتم العثور على الطلب","Request not found"],
+  status:["الحالة","Status"], reply:["رد الفريق","Our reply"], quote:["السعر المقترح","Quoted price"],
+  "st.new":["جديد","New"], "st.in_progress":["قيد التنفيذ","In progress"], "st.confirmed":["مؤكد","Confirmed"], "st.done":["مكتمل","Completed"], "st.cancelled":["ملغي","Cancelled"],
+  order_note:["الدفع يتم بعد تأكيد الطلب من فريقنا.","Payment is arranged after our team confirms your order."],
+  cancel:["إلغاء","Cancel"], confirm_order:["تأكيد الطلب","Place order"], ok:["حسنًا","OK"],
+  done_title:["تم استلام طلبك!","Request received!"], done_sub:["احتفظ برقم الطلب لتتبعه، وسنتواصل معك قريبًا.","Keep this number to track it — we'll be in touch soon."],
+  error:["حدث خطأ، حاول مرة أخرى","Something went wrong, please try again"], copy:["جميع الحقوق محفوظة","All rights reserved"],
+  faq:[
+    [["كم يستغرق تنفيذ الطلب؟","عادةً من 2 إلى 7 أيام حسب حجم العمل، ونؤكد لك المدة قبل البدء."],["How long does an order take?","Usually 2–7 days depending on size; we confirm the timeline before starting."]],
+    [["كيف أدفع؟","بعد تأكيد الطلب نرسل لك طرق الدفع المتاحة."],["How do I pay?","After we confirm your order we send you the available payment methods."]],
+    [["هل يمكن طلب تعديلات؟","نعم، كل طلب يشمل جولات تعديل مجانية."],["Can I ask for changes?","Yes, every order includes free revision rounds."]],
+    [["هل تسلّمون الملفات المصدرية؟","نعم، تحصل على الملفات النهائية بجودة عالية."],["Do I get the source files?","Yes, you receive the final files in high quality."]]
+  ]
+};
+
+let L = (() => { try { return localStorage.getItem("shop-lang") || "ar"; } catch { return "ar"; } })();
+let PRODUCTS = [], CAT = "all", CURRENT = null;
+let S = { siteName_ar: "استوديو ديجيتال", siteName_en: "Digital Studio", notifyEmail: DEFAULT_NOTIFY_EMAIL, emailOn: true, currency: "SAR", whatsapp: "", supportEmail: "" };
+const ICON = { website: "🌐", instagram: "📸", video: "🎬", other: "✨" };
+const $ = s => document.querySelector(s);
+const t = (k, v = {}) => { const e = D[k]; let s = e ? e[L === "ar" ? 0 : 1] : k; for (const x in v) s = s.replace(`{${x}}`, v[x]); return s; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = n => new Intl.NumberFormat(L === "ar" ? "ar" : "en", { style: "currency", currency: S.currency || "SAR", maximumFractionDigits: 2 }).format(n || 0);
+const pick = (o, k) => (L === "ar" ? o[k + "_ar"] || o[k + "_en"] : o[k + "_en"] || o[k + "_ar"]) || "";
+function toast(m) { const el = $("#toast"); el.textContent = m; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = "none", 3500); }
+
+function applyLang() {
+  document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr";
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t(el.dataset.t));
+  document.querySelectorAll("[data-ph]").forEach(el => el.placeholder = t(el.dataset.ph));
+  $("#langBtn").textContent = L === "ar" ? "English" : "العربية";
+  const name = L === "ar" ? S.siteName_ar : S.siteName_en;
+  $("#siteName").textContent = name; document.title = name;
+  $("#copy").textContent = `© ${new Date().getFullYear()} ${name} — ${t("copy")}`;
+  $("#faq").innerHTML = D.faq.map(f => { const [q, a] = f[L === "ar" ? 0 : 1]; return `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`; }).join("");
+  const contacts = [S.supportEmail && `<a href="mailto:${esc(S.supportEmail)}">${esc(S.supportEmail)}</a>`, S.whatsapp && `<a href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`].filter(Boolean);
+  $("#contactLine").innerHTML = contacts.length ? t("contact_line", { c: contacts.join(" · ") }) : "";
+  const wa = $("#waBtn"); wa.style.display = S.whatsapp ? "grid" : "none"; if (S.whatsapp) wa.href = `https://wa.me/${S.whatsapp}`;
+  renderTabs(); renderProducts();
+}
+$("#langBtn").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("shop-lang", L); } catch {} applyLang(); };
+
+function renderTabs() {
+  $("#tabs").innerHTML = ["all", "website", "instagram", "video"].map(c => `<button class="${c === CAT ? "on" : ""}" data-c="${c}">${t("cat_" + c)}</button>`).join("");
+  $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { CAT = b.dataset.c; renderTabs(); renderProducts(); });
+}
+function stockBadge(p) {
+  if (p.stock === null || p.stock === undefined || p.stock === "") return `<span class="bdg ok">${t("available")}</span>`;
+  if (p.stock <= 0) return `<span class="bdg bad">${t("out_stock")}</span>`;
+  return `<span class="bdg ${p.stock <= 3 ? "warn" : "ok"}">${t("in_stock", { n: p.stock })}</span>`;
+}
+function renderProducts() {
+  const list = PRODUCTS.filter(p => p.active !== false && (CAT === "all" || p.category === CAT));
+  if (!list.length) { $("#products").innerHTML = `<div class="muted">${t("no_products")}</div>`; return; }
+  $("#products").innerHTML = list.map(p => {
+    const sold = typeof p.stock === "number" && p.stock <= 0;
+    return `<article class="card prod">
+      <div class="img">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ICON[p.category] || "✨"}</div>
+      <div class="body">
+        <h3>${esc(pick(p, "name"))}</h3>
+        <p>${esc(pick(p, "desc"))}</p>
+        <div class="meta"><span class="price">${money(p.price)}</span>${stockBadge(p)}</div>
+        <button class="btn pri" data-id="${p.id}" ${sold ? "disabled" : ""}>${sold ? t("out_stock") : t("order_now")}</button>
+      </div></article>`;
+  }).join("");
+  $("#products").querySelectorAll("button[data-id]").forEach(b => b.onclick = () => openOrder(b.dataset.id));
+}
+
+function openModal(id) { $(id).classList.add("on"); }
+document.querySelectorAll(".modal").forEach(m => {
+  m.addEventListener("click", e => { if (e.target === m || e.target.closest("[data-close]")) m.classList.remove("on"); });
+});
+function openOrder(id) {
+  CURRENT = PRODUCTS.find(p => p.id === id); if (!CURRENT) return;
+  $("#orderTitle").textContent = pick(CURRENT, "name");
+  $("#orderPrice").textContent = money(CURRENT.price);
+  openModal("#orderModal");
+}
+
+// Sends the email through FormSubmit (first ever submission asks the owner to confirm the address once)
+function notify(subject, data) {
+  if (!S.emailOn || !S.notifyEmail) return;
+  fetch(`https://formsubmit.co/ajax/${encodeURIComponent(S.notifyEmail)}`, {
+    method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+    body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", _replyto: data.email, ...data })
+  }).catch(() => {});
+}
+
+async function submitRequest(form, base) {
+  const btn = form.querySelector("[type=submit]"), old = btn.textContent;
+  const f = Object.fromEntries(new FormData(form));
+  const data = {
+    kind: base.kind, service: base.service || f.service || "other",
+    productId: base.productId || "", productName: base.productName || "", price: base.price || 0, currency: S.currency || "SAR",
+    name: (f.name || "").trim(), email: (f.email || "").trim(), phone: (f.phone || "").trim(), message: (f.message || "").trim(),
+    budget: (f.budget || "").trim(), deadline: f.deadline || "", links: (f.links || "").trim(),
+    lang: L, status: "new", createdAt: serverTimestamp()
+  };
+  btn.disabled = true; btn.textContent = t("sending");
+  try {
+    const ref = await addDoc(collection(db, "shop_requests"), data);
+    const kindTxt = { order: "طلب شراء / Order", custom: "طلب تصميم خاص / Custom request", support: "دعم / Support" }[data.kind];
+    notify(`${kindTxt}: ${data.productName || data.service} — ${data.name}`, {
+      "Request #": ref.id, Type: kindTxt, Service: data.service, Product: data.productName, Price: data.price ? money(data.price) : "",
+      Name: data.name, email: data.email, Phone: data.phone, Budget: data.budget, Deadline: data.deadline, Links: data.links, Message: data.message, Language: L
+    });
+    form.reset(); form.closest(".modal")?.classList.remove("on");
+    $("#doneCode").textContent = ref.id; openModal("#doneModal");
+  } catch (e) { console.error(e); toast(t("error")); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+
+$("#orderForm").onsubmit = e => { e.preventDefault(); submitRequest(e.target, { kind: "order", service: CURRENT.category, productId: CURRENT.id, productName: CURRENT.name_en || CURRENT.name_ar, price: Number(CURRENT.price) || 0 }); };
+$("#customForm").onsubmit = e => { e.preventDefault(); submitRequest(e.target, { kind: "custom" }); };
+$("#supportForm").onsubmit = e => { e.preventDefault(); submitRequest(e.target, { kind: "support", service: "other" }); };
+$("#trackForm").onsubmit = async e => {
+  e.preventDefault();
+  const code = new FormData(e.target).get("code").trim(), out = $("#trackOut");
+  if (!/^[A-Za-z0-9]{10,40}$/.test(code)) { out.innerHTML = `<p class="muted">${t("not_found")}</p>`; return; }
+  try {
+    const s = await getDoc(doc(db, "shop_requests", code));
+    if (!s.exists()) { out.innerHTML = `<p class="muted">${t("not_found")}</p>`; return; }
+    const r = s.data();
+    out.innerHTML = `<dl class="kv" style="margin-top:16px">
+      <dt>${t("status")}</dt><dd><span class="bdg st-${esc(r.status)}">${t("st." + r.status)}</span></dd>
+      ${r.productName ? `<dt>${t("cat_" + (r.service || "other"))}</dt><dd>${esc(r.productName)}</dd>` : ""}
+      ${r.quote ? `<dt>${t("quote")}</dt><dd>${money(r.quote)}</dd>` : ""}
+      ${r.reply ? `<dt>${t("reply")}</dt><dd>${esc(r.reply)}</dd>` : ""}</dl>`;
+  } catch { out.innerHTML = `<p class="muted">${t("not_found")}</p>`; }
+};
+
+applyLang();
+onSnapshot(doc(db, "shop_settings", "site"), s => { if (s.exists()) S = { ...S, ...s.data() }; applyLang(); }, () => {});
+onSnapshot(collection(db, "shop_products"), snap => {
+  PRODUCTS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  renderProducts();
+}, err => { console.error(err); $("#products").innerHTML = `<div class="muted">${t("error")}</div>`; });
+</script>
+</body>
+</html>
