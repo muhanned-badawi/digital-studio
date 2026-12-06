@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0f1a">
+<title>Admin Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Inter:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app"></div>
+<div class="modal" id="modal"><div class="card" id="modalBody" style="max-width:640px"></div></div>
+<div id="toast"></div>
+
+<script type="module">
+import { firebaseConfig, DEFAULT_NOTIFY_EMAIL, SDK } from "./firebase-config.js";
+const { initializeApp } = await import(`${SDK}/firebase-app.js`);
+const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } = await import(`${SDK}/firebase-auth.js`);
+const { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, runTransaction, serverTimestamp, increment } = await import(`${SDK}/firebase-firestore.js`);
+
+const app0 = initializeApp(firebaseConfig), auth = getAuth(app0), db = getFirestore(app0);
+
+const D = {
+  title:["لوحة تحكم المتجر","Store admin"], login:["تسجيل الدخول","Sign in"], create_acc:["إنشاء حساب","Create account"], email:["البريد الإلكتروني","Email"], password:["كلمة المرور","Password"],
+  forgot:["نسيت كلمة المرور؟","Forgot password?"], reset_sent:["أُرسل رابط إعادة التعيين","Reset link sent"], err_login:["تعذّر الدخول، تأكد من البيانات","Sign-in failed, check your details"],
+  claim_t:["إعداد أول مرة","First-time setup"], claim_d:["لا يوجد مدير للمتجر بعد. اضغط لتصبح المدير بهذا الحساب.","The store has no admin yet. Click to make this account the admin."], claim:["اجعلني المدير","Make me the admin"],
+  denied:["هذا الحساب ليس مدير المتجر.","This account is not the store admin."], logout:["خروج","Sign out"], view_site:["عرض الموقع","View site"],
+  dash:["الرئيسية","Dashboard"], requests:["الطلبات","Requests"], products:["المنتجات والمخزون","Products & stock"], settings:["الإعدادات","Settings"],
+  s_new:["طلبات جديدة","New requests"], s_orders:["طلبات الشراء","Orders"], s_custom:["طلبات خاصة","Custom requests"], s_support:["رسائل الدعم","Support messages"], s_rev:["الإيرادات المؤكدة","Confirmed revenue"], s_out:["منتجات نفدت","Sold-out products"],
+  recent:["أحدث الطلبات","Latest requests"], none:["لا يوجد شيء هنا","Nothing here"],
+  all:["الكل","All"], "k.order":["شراء","Order"], "k.custom":["تصميم خاص","Custom"], "k.support":["دعم","Support"],
+  "st.new":["جديد","New"], "st.in_progress":["قيد التنفيذ","In progress"], "st.confirmed":["مؤكد","Confirmed"], "st.done":["مكتمل","Completed"], "st.cancelled":["ملغي","Cancelled"],
+  "c.website":["مواقع","Websites"], "c.instagram":["تصاميم إنستغرام","Instagram designs"], "c.video":["إعلانات فيديو","Video ads"], "c.other":["أخرى","Other"],
+  search:["بحث بالاسم أو البريد أو الرقم…","Search name, email or number…"], export:["تصدير CSV","Export CSV"],
+  date:["التاريخ","Date"], kind:["النوع","Type"], name:["الاسم","Name"], item:["المنتج / الخدمة","Product / service"], status:["الحالة","Status"], price:["السعر","Price"],
+  phone:["الجوال","Phone"], budget:["الميزانية","Budget"], deadline:["الموعد","Deadline"], links:["روابط","Links"], message:["الوصف / الرسالة","Description / message"], lang:["اللغة","Language"], number:["رقم الطلب","Request #"],
+  quote:["السعر المقترح للعميل","Price quoted to customer"], reply:["رد يظهر للعميل عند التتبع","Reply shown to the customer when tracking"], note:["ملاحظة داخلية (لا يراها العميل)","Internal note (customer can't see it)"],
+  save:["حفظ","Save"], close:["إغلاق","Close"], delete:["حذف","Delete"], edit:["تعديل","Edit"], confirm_del:["هل أنت متأكد من الحذف؟ لا يمكن التراجع.","Delete this? It can't be undone."],
+  saved:["تم الحفظ","Saved"], error:["حدث خطأ","Something went wrong"], email_c:["مراسلة بالبريد","Email customer"],
+  stock_note:["عند تأكيد طلب شراء يُخصم 1 من المخزون تلقائيًا، وعند إلغائه يُعاد.","Confirming an order takes 1 from stock automatically; cancelling puts it back."],
+  no_stock:["المنتج نفد من المخزون","This product is out of stock"],
+  add_prod:["إضافة منتج","Add product"], samples:["إضافة منتجات تجريبية","Add sample products"], category:["القسم","Category"], name_ar:["الاسم بالعربية","Name (Arabic)"], name_en:["الاسم بالإنجليزية","Name (English)"],
+  desc_ar:["الوصف بالعربية","Description (Arabic)"], desc_en:["الوصف بالإنجليزية","Description (English)"], stock:["المخزون","Stock"], stock_ph:["اتركه فارغًا = غير محدود","Leave empty = unlimited"],
+  order:["ترتيب العرض","Display order"], active:["ظاهر في المتجر","Visible in store"], hidden:["مخفي","Hidden"], image:["الصورة","Image"], image_url:["أو رابط صورة","or image URL"], unlimited:["غير محدود","Unlimited"], remove_img:["إزالة الصورة","Remove image"],
+  site_ar:["اسم الموقع بالعربية","Site name (Arabic)"], site_en:["اسم الموقع بالإنجليزية","Site name (English)"], currency:["العملة","Currency"],
+  notify:["البريد الذي تصله الطلبات","Email that receives requests"], email_on:["إرسال كل طلب جديد إلى البريد","Email me every new request"],
+  email_help:["أول طلب يصل سيطلب منك FormSubmit تأكيد البريد مرة واحدة — افتح الرسالة واضغط Activate.","The first request triggers a one-time FormSubmit confirmation email — open it and click Activate."],
+  whatsapp:["رقم واتساب (بالصيغة الدولية بدون +)","WhatsApp number (international, no +)"], support_email:["بريد الدعم الظاهر للعملاء","Support email shown to customers"]
+};
+let L = (() => { try { return localStorage.getItem("shop-lang") || "ar"; } catch { return "ar"; } })();
+let ME = null, page = "dash", REQ = [], PROD = [], S = {}, unsubs = [], F = { kind: "all", status: "all", q: "" };
+const KINDS = ["order", "custom", "support"], STATUSES = ["new", "in_progress", "confirmed", "done", "cancelled"], CATS = ["website", "instagram", "video"];
+const TAKES_STOCK = ["confirmed", "done"];
+const $ = s => document.querySelector(s);
+const t = k => { const e = D[k]; return e ? e[L === "ar" ? 0 : 1] : k; };
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const money = (n, cur) => new Intl.NumberFormat(L === "ar" ? "ar" : "en", { style: "currency", currency: cur || S.currency || "SAR", maximumFractionDigits: 2 }).format(n || 0);
+const when = ts => ts?.toDate ? ts.toDate().toLocaleString(L === "ar" ? "ar" : "en", { dateStyle: "medium", timeStyle: "short" }) : "";
+const opts = (list, pre, sel) => list.map(v => `<option value="${v}" ${v === sel ? "selected" : ""}>${t(pre + v)}</option>`).join("");
+function toast(m) { const el = $("#toast"); el.textContent = m; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = "none", 3000); }
+function setLang() { document.documentElement.lang = L; document.documentElement.dir = L === "ar" ? "rtl" : "ltr"; document.title = t("title"); }
+function toggleLang() { L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("shop-lang", L); } catch {} setLang(); render(); }
+const modal = { open(html) { $("#modalBody").innerHTML = html; $("#modal").classList.add("on"); }, close() { $("#modal").classList.remove("on"); } };
+$("#modal").addEventListener("click", e => { if (e.target.id === "modal" || e.target.closest("[data-close]")) modal.close(); });
+
+/* ---------- auth ---------- */
+function loginView(msg = "") {
+  $("#app").innerHTML = `<div class="login"><div class="card">
+    <div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0;flex:none;min-width:0">${t("title")}</h2><button class="btn sm" id="lg" style="flex:none;min-width:0">${L === "ar" ? "English" : "العربية"}</button></div>
+    <form id="lf"><label>${t("email")}</label><input name="email" type="email" required autocomplete="username">
+    <label>${t("password")}</label><input name="password" type="password" required minlength="6" autocomplete="current-password">
+    <p class="muted" style="color:var(--bad)">${esc(msg)}</p>
+    <div class="row"><button class="btn pri" type="submit">${t("login")}</button><button class="btn" type="button" id="ca">${t("create_acc")}</button></div>
+    <p><a href="#" id="fp">${t("forgot")}</a></p></form></div></div>`;
+  $("#lg").onclick = toggleLang;
+  const vals = () => Object.fromEntries(new FormData($("#lf")));
+  $("#lf").onsubmit = async e => { e.preventDefault(); const v = vals(); try { await signInWithEmailAndPassword(auth, v.email, v.password); } catch { loginView(t("err_login")); } };
+  $("#ca").onclick = async () => { if (!$("#lf").reportValidity()) return; const v = vals(); try { await createUserWithEmailAndPassword(auth, v.email, v.password); } catch (e) { loginView(e.code || t("error")); } };
+  $("#fp").onclick = async e => { e.preventDefault(); const v = vals(); if (!v.email) return; try { await sendPasswordResetEmail(auth, v.email); } catch {} toast(t("reset_sent")); };
+}
+function msgView(title, text, btn) {
+  $("#app").innerHTML = `<div class="login"><div class="card"><h2>${title}</h2><p class="muted">${esc(auth.currentUser?.email)}</p><p>${text}</p>
+    <div class="row">${btn || ""}<button class="btn" id="lo">${t("logout")}</button></div></div></div>`;
+  $("#lo").onclick = () => signOut(auth);
+}
+onAuthStateChanged(auth, async u => {
+  unsubs.forEach(f => f()); unsubs = []; ME = u; setLang();
+  if (!u) return loginView();
+  const own = await getDoc(doc(db, "shop_meta", "owner")).catch(() => null);
+  if (!own || !own.exists()) {
+    msgView(t("claim_t"), t("claim_d"), `<button class="btn pri" id="cl">${t("claim")}</button>`);
+    $("#cl").onclick = async () => { try { await setDoc(doc(db, "shop_meta", "owner"), { uid: u.uid, email: u.email, at: serverTimestamp() }); start(); } catch { toast(t("error")); } };
+    return;
+  }
+  if (own.data().uid !== u.uid) return msgView(t("title"), t("denied"));
+  start();
+});
+
+/* ---------- data ---------- */
+function start() {
+  render();
+  unsubs.push(onSnapshot(query(collection(db, "shop_requests"), orderBy("createdAt", "desc")), s => { REQ = s.docs.map(d => ({ id: d.id, ...d.data() })); render(); }, e => console.error(e)));
+  unsubs.push(onSnapshot(collection(db, "shop_products"), s => { PROD = s.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999)); render(); }));
+  unsubs.push(onSnapshot(doc(db, "shop_settings", "site"), s => { S = s.data() || {}; render(); }));
+}
+
+function render() {
+  if (!ME || !$("#app")) return;
+  const keepFocus = document.activeElement?.id, caret = document.activeElement?.selectionStart;
+  const nNew = REQ.filter(r => r.status === "new").length;
+  $("#app").innerHTML = `<div class="shell">
+    <aside><div class="logo" style="padding:8px 12px">${t("title")}</div>
+      ${["dash", "requests", "products", "settings"].map(p => `<button data-p="${p}" class="${p === page ? "on" : ""}">${t(p)}${p === "requests" && nNew ? ` <span class="bdg bad">${nNew}</span>` : ""}</button>`).join("")}
+      <button id="lg">${L === "ar" ? "English" : "العربية"}</button>
+      <button onclick="window.open('./','_blank')">${t("view_site")} ↗</button>
+      <button id="lo">${t("logout")}</button></aside>
+    <main id="main"></main></div>`;
+  $("#app").querySelectorAll("[data-p]").forEach(b => b.onclick = () => { page = b.dataset.p; render(); });
+  $("#lg").onclick = toggleLang; $("#lo").onclick = () => signOut(auth);
+  ({ dash: dashView, requests: requestsView, products: productsView, settings: settingsView })[page]();
+  if (keepFocus && document.getElementById(keepFocus)) { const el = document.getElementById(keepFocus); el.focus(); try { el.setSelectionRange(caret, caret); } catch {} }
+}
+
+/* ---------- dashboard ---------- */
+const reqRow = r => `<tr class="click" data-r="${r.id}"><td>${when(r.createdAt)}</td><td>${t("k." + r.kind)}</td><td>${esc(r.name)}<div class="muted">${esc(r.email)}</div></td>
+  <td>${esc(r.productName || t("c." + r.service))}</td><td><span class="bdg st-${r.status}">${t("st." + r.status)}</span></td></tr>`;
+const reqTable = list => list.length ? `<div class="tb"><table><thead><tr><th>${t("date")}</th><th>${t("kind")}</th><th>${t("name")}</th><th>${t("item")}</th><th>${t("status")}</th></tr></thead><tbody>${list.map(reqRow).join("")}</tbody></table></div>` : `<p class="muted">${t("none")}</p>`;
+const bindRows = () => $("#main").querySelectorAll("[data-r]").forEach(tr => tr.onclick = () => openRequest(tr.dataset.r));
+
+function dashView() {
+  const rev = REQ.filter(r => TAKES_STOCK.includes(r.status)).reduce((s, r) => s + (Number(r.quote) || Number(r.price) || 0), 0);
+  const stat = (v, k) => `<div class="card stat"><b>${v}</b><span>${t(k)}</span></div>`;
+  $("#main").innerHTML = `<h2>${t("dash")}</h2><div class="stats">
+    ${stat(REQ.filter(r => r.status === "new").length, "s_new")}${stat(REQ.filter(r => r.kind === "order").length, "s_orders")}
+    ${stat(REQ.filter(r => r.kind === "custom").length, "s_custom")}${stat(REQ.filter(r => r.kind === "support").length, "s_support")}
+    ${stat(money(rev), "s_rev")}${stat(PROD.filter(p => typeof p.stock === "number" && p.stock <= 0).length, "s_out")}</div>
+    <div class="card"><h3 style="margin-top:0">${t("recent")}</h3>${reqTable(REQ.slice(0, 8))}</div>`;
+  bindRows();
+}
+
+/* ---------- requests ---------- */
+function filtered() {
+  const q = F.q.toLowerCase();
+  return REQ.filter(r => (F.kind === "all" || r.kind === F.kind) && (F.status === "all" || r.status === F.status)
+    && (!q || [r.id, r.name, r.email, r.phone, r.productName, r.message].some(x => String(x || "").toLowerCase().includes(q))));
+}
+function requestsView() {
+  $("#main").innerHTML = `<h2>${t("requests")}</h2>
+    <div class="row" style="margin-bottom:14px">
+      <select id="fk"><option value="all">${t("all")}</option>${opts(KINDS, "k.", F.kind)}</select>
+      <select id="fs"><option value="all">${t("all")}</option>${opts(STATUSES, "st.", F.status)}</select>
+      <input id="fq" placeholder="${t("search")}" value="${esc(F.q)}">
+      <button class="btn" id="csv" style="flex:none">${t("export")}</button></div>
+    <div class="card">${reqTable(filtered())}</div>`;
+  $("#fk").onchange = e => { F.kind = e.target.value; render(); };
+  $("#fs").onchange = e => { F.status = e.target.value; render(); };
+  $("#fq").oninput = e => { F.q = e.target.value; render(); };
+  $("#csv").onclick = exportCsv; bindRows();
+}
+function exportCsv() {
+  const cols = ["id", "createdAt", "kind", "status", "service", "productName", "price", "quote", "name", "email", "phone", "budget", "deadline", "links", "message", "reply"];
+  const cell = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+  const rows = filtered().map(r => cols.map(c => cell(c === "createdAt" ? r.createdAt?.toDate?.().toISOString() : r[c])).join(","));
+  const blob = new Blob(["﻿" + [cols.join(","), ...rows].join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = Object.assign(document.createElement("a"), { href: URL.createObjectURL(blob), download: `requests-${new Date().toISOString().slice(0, 10)}.csv` });
+  a.click(); URL.revokeObjectURL(a.href);
+}
+async function openRequest(id) {
+  const r = REQ.find(x => x.id === id); if (!r) return;
+  const noteSnap = await getDoc(doc(db, "shop_notes", id)).catch(() => null);
+  const kv = (k, v) => v ? `<dt>${t(k)}</dt><dd>${esc(v)}</dd>` : "";
+  const wa = r.phone ? r.phone.replace(/\D/g, "") : "";
+  modal.open(`<h3>${t("k." + r.kind)} — ${esc(r.name)}</h3><p class="muted">${when(r.createdAt)}</p>
+    <dl class="kv">${kv("number", r.id)}${kv("item", r.productName || t("c." + r.service))}${r.price ? kv("price", money(r.price, r.currency)) : ""}
+      ${kv("email", r.email)}${kv("phone", r.phone)}${kv("budget", r.budget)}${kv("deadline", r.deadline)}${kv("links", r.links)}${kv("message", r.message)}${kv("lang", r.lang === "ar" ? "العربية" : "English")}</dl>
+    <div class="row"><div><label>${t("status")}</label><select id="rs">${opts(STATUSES, "st.", r.status)}</select></div>
+      <div><label>${t("quote")}</label><input id="rq" type="number" min="0" step="0.01" value="${r.quote ?? ""}"></div></div>
+    ${r.kind === "order" ? `<p class="muted">${t("stock_note")}</p>` : ""}
+    <label>${t("reply")}</label><textarea id="rr" maxlength="2000" style="min-height:70px">${esc(r.reply || "")}</textarea>
+    <label>${t("note")}</label><textarea id="rn" maxlength="4000" style="min-height:70px">${esc(noteSnap?.data()?.text || "")}</textarea>
+    <div class="row" style="margin-top:14px">
+      <button class="btn pri" id="rsave">${t("save")}</button>
+      <a class="btn" href="mailto:${esc(r.email)}?subject=${encodeURIComponent(r.productName || t("k." + r.kind))}">${t("email_c")}</a>
+      ${wa ? `<a class="btn" href="https://wa.me/${wa}" target="_blank" rel="noopener">WhatsApp</a>` : ""}
+      <button class="btn bad" id="rdel">${t("delete")}</button><button class="btn ghost" data-close>${t("close")}</button></div>`);
+  $("#rsave").onclick = async () => {
+    try {
+      await saveRequest(r, { status: $("#rs").value, quote: $("#rq").value === "" ? null : Number($("#rq").value), reply: $("#rr").value.trim() });
+      await setDoc(doc(db, "shop_notes", id), { text: $("#rn").value.trim(), at: serverTimestamp() });
+      toast(t("saved")); modal.close();
+    } catch (e) { console.error(e); toast(e.message === "no_stock" ? t("no_stock") : t("error")); }
+  };
+  $("#rdel").onclick = async () => { if (!confirm(t("confirm_del"))) return; await deleteDoc(doc(db, "shop_requests", id)); await deleteDoc(doc(db, "shop_notes", id)).catch(() => {}); modal.close(); };
+}
+// Status change and stock move happen together so the count never drifts
+function saveRequest(r, upd) {
+  return runTransaction(db, async tx => {
+    const rRef = doc(db, "shop_requests", r.id), cur = (await tx.get(rRef)).data();
+    const pRef = cur.kind === "order" && cur.productId ? doc(db, "shop_products", cur.productId) : null;
+    const pSnap = pRef ? await tx.get(pRef) : null;
+    const tracked = pSnap?.exists() && typeof pSnap.data().stock === "number";
+    const wantTaken = TAKES_STOCK.includes(upd.status);
+    if (tracked && wantTaken && !cur.stockDeducted) {
+      if (pSnap.data().stock <= 0) throw new Error("no_stock");
+      tx.update(pRef, { stock: increment(-1) }); upd.stockDeducted = true;
+    } else if (tracked && !wantTaken && cur.stockDeducted) {
+      tx.update(pRef, { stock: increment(1) }); upd.stockDeducted = false;
+    }
+    tx.update(rRef, { ...upd, updatedAt: serverTimestamp() });
+  });
+}
+
+/* ---------- products ---------- */
+function productsView() {
+  const stockTxt = p => typeof p.stock === "number" ? `<span class="bdg ${p.stock <= 0 ? "bad" : p.stock <= 3 ? "warn" : "ok"}">${p.stock}</span>` : `<span class="muted">${t("unlimited")}</span>`;
+  $("#main").innerHTML = `<div class="row" style="justify-content:space-between;align-items:center;margin-bottom:12px"><h2 style="margin:0;flex:none">${t("products")}</h2>
+      <div class="row" style="flex:none">${PROD.length ? "" : `<button class="btn" id="samp">${t("samples")}</button>`}<button class="btn pri" id="addp">${t("add_prod")}</button></div></div>
+    <div class="card">${PROD.length ? `<div class="tb"><table><thead><tr><th></th><th>${t("name")}</th><th>${t("category")}</th><th>${t("price")}</th><th>${t("stock")}</th><th></th></tr></thead><tbody>
+      ${PROD.map(p => `<tr><td>${p.image ? `<img class="thumb" src="${esc(p.image)}" alt="">` : `<div class="thumb"></div>`}</td>
+        <td>${esc(L === "ar" ? p.name_ar || p.name_en : p.name_en || p.name_ar)}${p.active === false ? ` <span class="bdg">${t("hidden")}</span>` : ""}</td>
+        <td>${t("c." + p.category)}</td><td>${money(p.price)}</td>
+        <td style="white-space:nowrap">${typeof p.stock === "number" ? `<button class="btn sm" data-st="${p.id}" data-d="-1">−</button> ` : ""}${stockTxt(p)}${typeof p.stock === "number" ? ` <button class="btn sm" data-st="${p.id}" data-d="1">+</button>` : ""}</td>
+        <td style="white-space:nowrap"><button class="btn sm" data-ed="${p.id}">${t("edit")}</button> <button class="btn sm bad" data-del="${p.id}">${t("delete")}</button></td></tr>`).join("")}
+      </tbody></table></div>` : `<p class="muted">${t("none")}</p>`}</div>`;
+  $("#addp").onclick = () => editProduct();
+  if ($("#samp")) $("#samp").onclick = addSamples;
+  $("#main").querySelectorAll("[data-ed]").forEach(b => b.onclick = () => editProduct(PROD.find(p => p.id === b.dataset.ed)));
+  $("#main").querySelectorAll("[data-st]").forEach(b => b.onclick = () => {
+    const p = PROD.find(x => x.id === b.dataset.st), d = Number(b.dataset.d);
+    if (p.stock + d < 0) return;
+    updateDoc(doc(db, "shop_products", p.id), { stock: increment(d) }).catch(() => toast(t("error")));
+  });
+  $("#main").querySelectorAll("[data-del]").forEach(b => b.onclick = () => { if (confirm(t("confirm_del"))) deleteDoc(doc(db, "shop_products", b.dataset.del)).catch(() => toast(t("error"))); });
+}
+// Shrinks an uploaded picture so it fits comfortably inside a Firestore document
+function shrinkImage(file, max = 900) {
+  return new Promise((res, rej) => {
+    const img = new Image(); img.onerror = rej;
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src);
+      res(c.toDataURL("image/jpeg", 0.8));
+    };
+    img.src = URL.createObjectURL(file);
+  });
+}
+function editProduct(p = { category: "website", active: true, price: 0, stock: null }) {
+  let image = p.image || "";
+  modal.open(`<h3>${p.id ? t("edit") : t("add_prod")}</h3><form id="pf">
+    <div class="row"><div><label>${t("category")}</label><select name="category">${opts(CATS, "c.", p.category)}</select></div>
+      <div><label>${t("order")}</label><input name="order" type="number" value="${p.order ?? ""}"></div></div>
+    <div class="row"><div><label class="req">${t("name_ar")}</label><input name="name_ar" required maxlength="120" value="${esc(p.name_ar)}" dir="rtl"></div>
+      <div><label class="req">${t("name_en")}</label><input name="name_en" required maxlength="120" value="${esc(p.name_en)}" dir="ltr"></div></div>
+    <label>${t("desc_ar")}</label><textarea name="desc_ar" maxlength="1000" dir="rtl" style="min-height:70px">${esc(p.desc_ar)}</textarea>
+    <label>${t("desc_en")}</label><textarea name="desc_en" maxlength="1000" dir="ltr" style="min-height:70px">${esc(p.desc_en)}</textarea>
+    <div class="row"><div><label class="req">${t("price")} (${esc(S.currency || "SAR")})</label><input name="price" type="number" min="0" step="0.01" required value="${p.price ?? 0}"></div>
+      <div><label>${t("stock")}</label><input name="stock" type="number" min="0" step="1" placeholder="${t("stock_ph")}" value="${typeof p.stock === "number" ? p.stock : ""}"></div></div>
+    <label><input type="checkbox" name="active" ${p.active !== false ? "checked" : ""} style="width:auto"> ${t("active")}</label>
+    <label>${t("image")}</label><div id="pimg">${image ? `<img src="${esc(image)}" style="max-height:140px;border-radius:10px">` : ""}</div>
+    <input type="file" id="pfile" accept="image/*"><input id="purl" placeholder="${t("image_url")}" value="${image.startsWith("data:") ? "" : esc(image)}" dir="ltr" style="margin-top:6px">
+    ${image ? `<p><button type="button" class="btn sm" id="pnoimg">${t("remove_img")}</button></p>` : ""}
+    <div class="row" style="margin-top:14px"><button class="btn pri" type="submit">${t("save")}</button><button class="btn ghost" type="button" data-close>${t("close")}</button></div></form>`);
+  $("#pfile").onchange = async e => { const f = e.target.files[0]; if (!f) return; image = await shrinkImage(f); $("#purl").value = ""; $("#pimg").innerHTML = `<img src="${image}" style="max-height:140px;border-radius:10px">`; };
+  $("#purl").oninput = e => { image = e.target.value.trim(); };
+  if ($("#pnoimg")) $("#pnoimg").onclick = () => { image = ""; $("#purl").value = ""; $("#pimg").innerHTML = ""; };
+  $("#pf").onsubmit = async e => {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+    const data = { category: f.category, name_ar: f.name_ar.trim(), name_en: f.name_en.trim(), desc_ar: f.desc_ar.trim(), desc_en: f.desc_en.trim(),
+      price: Number(f.price) || 0, stock: f.stock === "" ? null : Math.max(0, parseInt(f.stock, 10)), order: f.order === "" ? 999 : Number(f.order),
+      active: !!f.active, image, updatedAt: serverTimestamp() };
+    try { p.id ? await setDoc(doc(db, "shop_products", p.id), data) : await addDoc(collection(db, "shop_products"), data); toast(t("saved")); modal.close(); }
+    catch (err) { console.error(err); toast(t("error")); }
+  };
+}
+async function addSamples() {
+  const s = [
+    { category: "website", name_ar: "موقع شركة احترافي", name_en: "Business website", desc_ar: "موقع من 5 صفحات متجاوب مع الجوال مع نموذج تواصل.", desc_en: "5-page mobile-friendly site with a contact form.", price: 1500, stock: 5, order: 1 },
+    { category: "website", name_ar: "صفحة هبوط لمنتج", name_en: "Product landing page", desc_ar: "صفحة واحدة سريعة لتسويق منتجك.", desc_en: "A fast one-page site to sell your product.", price: 600, stock: 10, order: 2 },
+    { category: "instagram", name_ar: "باقة 10 منشورات إنستغرام", name_en: "10 Instagram posts pack", desc_ar: "10 تصاميم منشورات بهويتك مع نصوص جاهزة.", desc_en: "10 on-brand post designs with captions.", price: 300, stock: null, order: 3 },
+    { category: "video", name_ar: "إعلان فيديو 30 ثانية", name_en: "30-second video ad", desc_ar: "فيديو إعلاني عمودي لإنستغرام وتيك توك.", desc_en: "Vertical ad video for Instagram and TikTok.", price: 450, stock: 8, order: 4 }
+  ];
+  try { for (const p of s) await addDoc(collection(db, "shop_products"), { ...p, active: true, image: "", updatedAt: serverTimestamp() }); toast(t("saved")); }
+  catch { toast(t("error")); }
+}
+
+/* ---------- settings ---------- */
+function settingsView() {
+  const v = { siteName_ar: "استوديو ديجيتال", siteName_en: "Digital Studio", currency: "SAR", notifyEmail: DEFAULT_NOTIFY_EMAIL, emailOn: true, whatsapp: "", supportEmail: "", ...S };
+  $("#main").innerHTML = `<h2>${t("settings")}</h2><form class="card" id="sf" style="max-width:640px">
+    <div class="row"><div><label>${t("site_ar")}</label><input name="siteName_ar" maxlength="80" value="${esc(v.siteName_ar)}" dir="rtl"></div>
+      <div><label>${t("site_en")}</label><input name="siteName_en" maxlength="80" value="${esc(v.siteName_en)}" dir="ltr"></div></div>
+    <label>${t("currency")}</label><select name="currency">${["SAR", "AED", "KWD", "QAR", "BHD", "OMR", "JOD", "EGP", "IQD", "USD", "EUR"].map(c => `<option ${c === v.currency ? "selected" : ""}>${c}</option>`).join("")}</select>
+    <label>${t("notify")}</label><input name="notifyEmail" type="email" value="${esc(v.notifyEmail)}" dir="ltr">
+    <label><input type="checkbox" name="emailOn" ${v.emailOn ? "checked" : ""} style="width:auto"> ${t("email_on")}</label>
+    <p class="muted">${t("email_help")}</p>
+    <label>${t("whatsapp")}</label><input name="whatsapp" inputmode="numeric" pattern="[0-9]{6,15}" value="${esc(v.whatsapp)}" dir="ltr" placeholder="9665XXXXXXXX">
+    <label>${t("support_email")}</label><input name="supportEmail" type="email" value="${esc(v.supportEmail)}" dir="ltr">
+    <p><button class="btn pri" type="submit">${t("save")}</button></p></form>`;
+  $("#sf").onsubmit = async e => {
+    e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
+    try { await setDoc(doc(db, "shop_settings", "site"), { ...f, emailOn: !!f.emailOn, updatedAt: serverTimestamp() }); toast(t("saved")); } catch { toast(t("error")); }
+  };
+}
+
+setLang();
+</script>
+</body>
+</html>
