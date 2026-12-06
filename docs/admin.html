@@ -16,9 +16,9 @@
 <div id="toast"></div>
 
 <script type="module">
-import { firebaseConfig, DEFAULT_NOTIFY_EMAIL, SDK } from "./firebase-config.js";
+import { firebaseConfig, OWNER_EMAIL, DEFAULT_NOTIFY_EMAIL, DEFAULT_PHONE, SDK } from "./firebase-config.js";
 const { initializeApp } = await import(`${SDK}/firebase-app.js`);
-const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail } = await import(`${SDK}/firebase-auth.js`);
+const { getAuth, onAuthStateChanged, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, sendPasswordResetEmail, sendEmailVerification } = await import(`${SDK}/firebase-auth.js`);
 const { getFirestore, collection, doc, getDoc, setDoc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy, runTransaction, serverTimestamp, increment } = await import(`${SDK}/firebase-firestore.js`);
 
 const app0 = initializeApp(firebaseConfig), auth = getAuth(app0), db = getFirestore(app0);
@@ -27,7 +27,9 @@ const D = {
   title:["لوحة تحكم المتجر","Store admin"], login:["تسجيل الدخول","Sign in"], create_acc:["إنشاء حساب","Create account"], email:["البريد الإلكتروني","Email"], password:["كلمة المرور","Password"],
   forgot:["نسيت كلمة المرور؟","Forgot password?"], reset_sent:["أُرسل رابط إعادة التعيين","Reset link sent"], err_login:["تعذّر الدخول، تأكد من البيانات","Sign-in failed, check your details"],
   claim_t:["إعداد أول مرة","First-time setup"], claim_d:["لا يوجد مدير للمتجر بعد. اضغط لتصبح المدير بهذا الحساب.","The store has no admin yet. Click to make this account the admin."], claim:["اجعلني المدير","Make me the admin"],
-  denied:["هذا الحساب ليس مدير المتجر.","This account is not the store admin."], logout:["خروج","Sign out"], view_site:["عرض الموقع","View site"],
+  denied:["هذا الحساب ليس مدير المتجر.","This account is not the store admin."],
+  verify_t:["تأكيد البريد الإلكتروني","Verify your email"], verify_d:["أرسلنا رابط تأكيد إلى بريدك (تحقق من الرسائل غير المرغوب فيها). اضغط الرابط ثم ارجع هنا واضغط «تم التأكيد».","We sent a verification link to your email (check spam too). Click it, then come back and press “I've verified”."],
+  verified:["تم التأكيد","I've verified"], resend:["إعادة إرسال الرابط","Resend link"], sent:["تم الإرسال","Sent"], not_yet:["لم يتم التأكيد بعد","Not verified yet"], logout:["خروج","Sign out"], view_site:["عرض الموقع","View site"],
   dash:["الرئيسية","Dashboard"], requests:["الطلبات","Requests"], products:["المنتجات والمخزون","Products & stock"], settings:["الإعدادات","Settings"],
   s_new:["طلبات جديدة","New requests"], s_orders:["طلبات الشراء","Orders"], s_custom:["طلبات خاصة","Custom requests"], s_support:["رسائل الدعم","Support messages"], s_rev:["الإيرادات المؤكدة","Confirmed revenue"], s_out:["منتجات نفدت","Sold-out products"],
   recent:["أحدث الطلبات","Latest requests"], none:["لا يوجد شيء هنا","Nothing here"],
@@ -44,6 +46,9 @@ const D = {
   no_stock:["المنتج نفد من المخزون","This product is out of stock"],
   add_prod:["إضافة منتج","Add product"], samples:["إضافة منتجات تجريبية","Add sample products"], category:["القسم","Category"], name_ar:["الاسم بالعربية","Name (Arabic)"], name_en:["الاسم بالإنجليزية","Name (English)"],
   desc_ar:["الوصف بالعربية","Description (Arabic)"], desc_en:["الوصف بالإنجليزية","Description (English)"], stock:["المخزون","Stock"], stock_ph:["اتركه فارغًا = غير محدود","Leave empty = unlimited"],
+  old_price:["السعر قبل الخصم (اختياري)","Price before discount (optional)"], featured:["مميز: «الأكثر طلبًا» ويظهر أولًا","Featured: “Most popular”, shown first"],
+  announce_ar:["شريط العروض بالعربية (اختياري)","Offer bar text, Arabic (optional)"], announce_en:["شريط العروض بالإنجليزية (اختياري)","Offer bar text, English (optional)"],
+  announce_ph:["مثال: 🔥 خصم 20% على كل المواقع هذا الأسبوع","e.g. 🔥 20% off all websites this week"],
   order:["ترتيب العرض","Display order"], active:["ظاهر في المتجر","Visible in store"], hidden:["مخفي","Hidden"], image:["الصورة","Image"], image_url:["أو رابط صورة","or image URL"], unlimited:["غير محدود","Unlimited"], remove_img:["إزالة الصورة","Remove image"],
   site_ar:["اسم الموقع بالعربية","Site name (Arabic)"], site_en:["اسم الموقع بالإنجليزية","Site name (English)"], currency:["العملة","Currency"],
   notify:["البريد الذي تصله الطلبات","Email that receives requests"], email_on:["إرسال كل طلب جديد إلى البريد","Email me every new request"],
@@ -78,7 +83,7 @@ function loginView(msg = "") {
   $("#lg").onclick = toggleLang;
   const vals = () => Object.fromEntries(new FormData($("#lf")));
   $("#lf").onsubmit = async e => { e.preventDefault(); const v = vals(); try { await signInWithEmailAndPassword(auth, v.email, v.password); } catch { loginView(t("err_login")); } };
-  $("#ca").onclick = async () => { if (!$("#lf").reportValidity()) return; const v = vals(); try { await createUserWithEmailAndPassword(auth, v.email, v.password); } catch (e) { loginView(e.code || t("error")); } };
+  $("#ca").onclick = async () => { if (!$("#lf").reportValidity()) return; const v = vals(); try { const c = await createUserWithEmailAndPassword(auth, v.email, v.password); await sendEmailVerification(c.user); } catch (e) { loginView(e.code || t("error")); } };
   $("#fp").onclick = async e => { e.preventDefault(); const v = vals(); if (!v.email) return; try { await sendPasswordResetEmail(auth, v.email); } catch {} toast(t("reset_sent")); };
 }
 function msgView(title, text, btn) {
@@ -89,6 +94,14 @@ function msgView(title, text, btn) {
 onAuthStateChanged(auth, async u => {
   unsubs.forEach(f => f()); unsubs = []; ME = u; setLang();
   if (!u) return loginView();
+  // Only the owner's email, once verified, may manage the store (enforced again in firestore.rules)
+  if ((u.email || "").toLowerCase() !== OWNER_EMAIL) return msgView(t("title"), t("denied"));
+  if (!u.emailVerified) {
+    msgView(t("verify_t"), t("verify_d"), `<button class="btn pri" id="vd">${t("verified")}</button><button class="btn" id="vr">${t("resend")}</button>`);
+    $("#vd").onclick = async () => { await u.reload(); if (!auth.currentUser.emailVerified) return toast(t("not_yet")); await u.getIdToken(true); location.reload(); };
+    $("#vr").onclick = async () => { try { await sendEmailVerification(u); toast(t("sent")); } catch { toast(t("error")); } };
+    return;
+  }
   const own = await getDoc(doc(db, "shop_meta", "owner")).catch(() => null);
   if (!own || !own.exists()) {
     msgView(t("claim_t"), t("claim_d"), `<button class="btn pri" id="cl">${t("claim")}</button>`);
@@ -258,8 +271,10 @@ function editProduct(p = { category: "website", active: true, price: 0, stock: n
     <label>${t("desc_ar")}</label><textarea name="desc_ar" maxlength="1000" dir="rtl" style="min-height:70px">${esc(p.desc_ar)}</textarea>
     <label>${t("desc_en")}</label><textarea name="desc_en" maxlength="1000" dir="ltr" style="min-height:70px">${esc(p.desc_en)}</textarea>
     <div class="row"><div><label class="req">${t("price")} (${esc(S.currency || "SAR")})</label><input name="price" type="number" min="0" step="0.01" required value="${p.price ?? 0}"></div>
+      <div><label>${t("old_price")}</label><input name="oldPrice" type="number" min="0" step="0.01" value="${p.oldPrice ?? ""}"></div>
       <div><label>${t("stock")}</label><input name="stock" type="number" min="0" step="1" placeholder="${t("stock_ph")}" value="${typeof p.stock === "number" ? p.stock : ""}"></div></div>
     <label><input type="checkbox" name="active" ${p.active !== false ? "checked" : ""} style="width:auto"> ${t("active")}</label>
+    <label><input type="checkbox" name="featured" ${p.featured ? "checked" : ""} style="width:auto"> ${t("featured")}</label>
     <label>${t("image")}</label><div id="pimg">${image ? `<img src="${esc(image)}" style="max-height:140px;border-radius:10px">` : ""}</div>
     <input type="file" id="pfile" accept="image/*"><input id="purl" placeholder="${t("image_url")}" value="${image.startsWith("data:") ? "" : esc(image)}" dir="ltr" style="margin-top:6px">
     ${image ? `<p><button type="button" class="btn sm" id="pnoimg">${t("remove_img")}</button></p>` : ""}
@@ -270,7 +285,7 @@ function editProduct(p = { category: "website", active: true, price: 0, stock: n
   $("#pf").onsubmit = async e => {
     e.preventDefault(); const f = Object.fromEntries(new FormData(e.target));
     const data = { category: f.category, name_ar: f.name_ar.trim(), name_en: f.name_en.trim(), desc_ar: f.desc_ar.trim(), desc_en: f.desc_en.trim(),
-      price: Number(f.price) || 0, stock: f.stock === "" ? null : Math.max(0, parseInt(f.stock, 10)), order: f.order === "" ? 999 : Number(f.order),
+      price: Number(f.price) || 0, oldPrice: f.oldPrice === "" ? null : Number(f.oldPrice), featured: !!f.featured, stock: f.stock === "" ? null : Math.max(0, parseInt(f.stock, 10)), order: f.order === "" ? 999 : Number(f.order),
       active: !!f.active, image, updatedAt: serverTimestamp() };
     try { p.id ? await setDoc(doc(db, "shop_products", p.id), data) : await addDoc(collection(db, "shop_products"), data); toast(t("saved")); modal.close(); }
     catch (err) { console.error(err); toast(t("error")); }
@@ -289,7 +304,7 @@ async function addSamples() {
 
 /* ---------- settings ---------- */
 function settingsView() {
-  const v = { siteName_ar: "استوديو ديجيتال", siteName_en: "Digital Studio", currency: "SAR", notifyEmail: DEFAULT_NOTIFY_EMAIL, emailOn: true, whatsapp: "", supportEmail: "", ...S };
+  const v = { siteName_ar: "استوديو ديجيتال", siteName_en: "Digital Studio", currency: "SAR", notifyEmail: DEFAULT_NOTIFY_EMAIL, emailOn: true, phone: DEFAULT_PHONE, whatsapp: "", supportEmail: "", announce_ar: "", announce_en: "", ...S };
   $("#main").innerHTML = `<h2>${t("settings")}</h2><form class="card" id="sf" style="max-width:640px">
     <div class="row"><div><label>${t("site_ar")}</label><input name="siteName_ar" maxlength="80" value="${esc(v.siteName_ar)}" dir="rtl"></div>
       <div><label>${t("site_en")}</label><input name="siteName_en" maxlength="80" value="${esc(v.siteName_en)}" dir="ltr"></div></div>
@@ -297,6 +312,9 @@ function settingsView() {
     <label>${t("notify")}</label><input name="notifyEmail" type="email" value="${esc(v.notifyEmail)}" dir="ltr">
     <label><input type="checkbox" name="emailOn" ${v.emailOn ? "checked" : ""} style="width:auto"> ${t("email_on")}</label>
     <p class="muted">${t("email_help")}</p>
+    <label>${t("announce_ar")}</label><input name="announce_ar" maxlength="160" value="${esc(v.announce_ar)}" dir="rtl" placeholder="${t("announce_ph")}">
+    <label>${t("announce_en")}</label><input name="announce_en" maxlength="160" value="${esc(v.announce_en)}" dir="ltr">
+    <label>${t("phone")}</label><input name="phone" type="tel" maxlength="20" value="${esc(v.phone)}" dir="ltr">
     <label>${t("whatsapp")}</label><input name="whatsapp" inputmode="numeric" pattern="[0-9]{6,15}" value="${esc(v.whatsapp)}" dir="ltr" placeholder="9665XXXXXXXX">
     <label>${t("support_email")}</label><input name="supportEmail" type="email" value="${esc(v.supportEmail)}" dir="ltr">
     <p><button class="btn pri" type="submit">${t("save")}</button></p></form>`;
