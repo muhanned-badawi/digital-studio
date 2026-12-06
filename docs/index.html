@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b0f1a">
+<meta name="theme-color" content="#070a14">
 <title>Digital Studio</title>
 <meta name="description" content="Websites, Instagram post designs and video ads — buy ready-made or request a custom one.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -11,48 +11,99 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="announce" id="announce" style="display:none"></div>
 <header class="top">
   <div class="wrap">
-    <div class="logo" id="siteName">Digital Studio</div>
+    <div class="logo"><i>✦</i><span id="siteName">Digital Studio</span></div>
     <nav class="links">
+      <a href="#services" data-t="nav_services"></a>
       <a href="#shop" data-t="nav_shop"></a>
+      <a href="#how" data-t="nav_how"></a>
       <a href="#custom" data-t="nav_custom"></a>
       <a href="#support" data-t="nav_support"></a>
       <a href="#track" data-t="nav_track"></a>
     </nav>
-    <button class="btn sm" id="langBtn"></button>
+    <div class="hdr-actions">
+      <a class="btn sm hdr-call" id="hdrCall" href="#">📞 <span data-t="call_us"></span></a>
+      <button class="btn sm" id="langBtn"></button>
+    </div>
   </div>
 </header>
 
 <div class="hero">
-  <div class="wrap">
-    <h1 data-t="hero_title"></h1>
-    <p data-t="hero_sub"></p>
-    <div class="row">
-      <a class="btn pri" href="#shop" data-t="hero_cta1"></a>
-      <a class="btn" href="#custom" data-t="hero_cta2"></a>
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><span class="dot"></span><span data-t="hero_pill"></span></span>
+      <h1><span data-t="hero_t1"></span> <span class="grad-text" data-t="hero_t2"></span></h1>
+      <p class="lead" data-t="hero_sub"></p>
+      <div class="ctas">
+        <a class="btn pri lg" href="#shop" data-t="hero_cta1"></a>
+        <a class="btn lg" href="#custom" data-t="hero_cta2"></a>
+      </div>
+      <div class="chips"><span data-t="chip1"></span><span data-t="chip2"></span><span data-t="chip3"></span></div>
+    </div>
+    <div class="mock" aria-hidden="true">
+      <div class="m-browser"><div class="m-bar"><i></i><i></i><i></i></div>
+        <div class="m-body"><div class="m-hero"></div><div class="m-line"></div><div class="m-lines"><b></b><b></b><b></b></div></div></div>
+      <div class="m-phone"><div class="m-post">50%</div><div class="m-ig"><span class="heart">♥</span><span>💬</span><span>↗</span></div></div>
+      <div class="m-video"><div class="m-play">▶</div><div class="m-prog"><i></i></div></div>
     </div>
   </div>
 </div>
 
-<main class="wrap">
-  <div class="services">
-    <div class="card service"><div class="ico">🌐</div><h3 data-t="cat_website"></h3><div class="muted" data-t="srv_website"></div></div>
-    <div class="card service"><div class="ico">📸</div><h3 data-t="cat_instagram"></h3><div class="muted" data-t="srv_instagram"></div></div>
-    <div class="card service"><div class="ico">🎬</div><h3 data-t="cat_video"></h3><div class="muted" data-t="srv_video"></div></div>
-  </div>
+<div class="marquee"><div class="marquee-track" id="marquee"></div></div>
 
-  <section id="shop">
-    <h2 data-t="shop_title"></h2>
-    <p class="sub" data-t="shop_sub"></p>
+<main>
+  <section id="services" class="wrap">
+    <div class="sec-head rv"><div class="kicker" data-t="srv_kicker"></div><h2 data-t="srv_title"></h2><p data-t="srv_sub"></p></div>
+    <div class="services">
+      <div class="card service rv"><div class="ico">🌐</div><h3 data-t="cat_website"></h3><p data-t="srv_website"></p><div class="row"><button class="btn pri sm" data-go="website" data-t="see_offers"></button><button class="btn sm" data-req="website" data-t="custom_it"></button></div></div>
+      <div class="card service rv"><div class="ico">📸</div><h3 data-t="cat_instagram"></h3><p data-t="srv_instagram"></p><div class="row"><button class="btn pri sm" data-go="instagram" data-t="see_offers"></button><button class="btn sm" data-req="instagram" data-t="custom_it"></button></div></div>
+      <div class="card service rv"><div class="ico">🎬</div><h3 data-t="cat_video"></h3><p data-t="srv_video"></p><div class="row"><button class="btn pri sm" data-go="video" data-t="see_offers"></button><button class="btn sm" data-req="video" data-t="custom_it"></button></div></div>
+    </div>
+  </section>
+
+  <section id="shop" class="wrap">
+    <div class="sec-head rv"><div class="kicker" data-t="shop_kicker"></div><h2 data-t="shop_title"></h2><p data-t="shop_sub"></p></div>
     <div class="tabs" id="tabs"></div>
     <div class="products" id="products"><div class="muted" data-t="loading"></div></div>
   </section>
 
-  <section id="custom">
-    <h2 data-t="custom_title"></h2>
-    <p class="sub" data-t="custom_sub"></p>
-    <form class="card" id="customForm">
+  <section id="how" class="wrap">
+    <div class="sec-head rv"><div class="kicker" data-t="how_kicker"></div><h2 data-t="how_title"></h2></div>
+    <div class="steps">
+      <div class="card step rv"><h3 data-t="s1t"></h3><p data-t="s1d"></p></div>
+      <div class="card step rv"><h3 data-t="s2t"></h3><p data-t="s2d"></p></div>
+      <div class="card step rv"><h3 data-t="s3t"></h3><p data-t="s3d"></p></div>
+      <div class="card step rv"><h3 data-t="s4t"></h3><p data-t="s4d"></p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-head rv"><div class="kicker" data-t="why_kicker"></div><h2 data-t="why_title"></h2></div>
+    <div class="feats">
+      <div class="card feat rv"><div class="ico">⚡</div><h3 data-t="f1t"></h3><p data-t="f1d"></p></div>
+      <div class="card feat rv"><div class="ico">🎯</div><h3 data-t="f2t"></h3><p data-t="f2d"></p></div>
+      <div class="card feat rv"><div class="ico">🔁</div><h3 data-t="f3t"></h3><p data-t="f3d"></p></div>
+      <div class="card feat rv"><div class="ico">🤝</div><h3 data-t="f4t"></h3><p data-t="f4d"></p></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta-band rv">
+      <h2 data-t="band_title"></h2>
+      <p data-t="band_sub"></p>
+      <div class="row">
+        <a class="btn lg" href="#custom" data-t="hero_cta2"></a>
+        <a class="btn ghost lg" id="bandCall" href="#">📞 <span id="bandPhone"></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="custom" class="wrap">
+    <div class="sec-head rv"><div class="kicker" data-t="custom_kicker"></div><h2 data-t="custom_title"></h2><p data-t="custom_sub"></p></div>
+    <form class="card rv" id="customForm" style="max-width:820px;margin:0 auto">
       <label class="req" data-t="f_service"></label>
       <select name="service" required>
         <option value="website" data-t="cat_website"></option>
@@ -73,16 +124,15 @@
       <textarea name="message" required maxlength="4000" data-ph="f_describe_ph"></textarea>
       <label data-t="f_links"></label>
       <input name="links" maxlength="500" data-ph="f_links_ph">
-      <p><button class="btn pri" type="submit" data-t="send_request"></button></p>
+      <p><button class="btn pri lg" type="submit" data-t="send_request"></button></p>
     </form>
   </section>
 
-  <section id="support">
-    <h2 data-t="support_title"></h2>
-    <p class="sub" data-t="support_sub"></p>
+  <section id="support" class="wrap">
+    <div class="sec-head rv"><div class="kicker" data-t="sup_kicker"></div><h2 data-t="support_title"></h2><p data-t="support_sub"></p></div>
     <div class="two">
-      <div id="faq"></div>
-      <form class="card" id="supportForm">
+      <div class="rv"><div id="faq"></div><div class="contact-card" id="contactCard"></div></div>
+      <form class="card rv" id="supportForm">
         <div class="row">
           <div><label class="req" data-t="f_name"></label><input name="name" required maxlength="100" autocomplete="name"></div>
           <div><label class="req" data-t="f_email"></label><input name="email" type="email" required maxlength="150" autocomplete="email"></div>
@@ -91,30 +141,28 @@
         <label class="req" data-t="f_message"></label>
         <textarea name="message" required maxlength="4000"></textarea>
         <p><button class="btn pri" type="submit" data-t="send"></button></p>
-        <p class="muted" id="contactLine"></p>
       </form>
     </div>
   </section>
 
-  <section id="track">
-    <h2 data-t="track_title"></h2>
-    <p class="sub" data-t="track_sub"></p>
-    <form class="card" id="trackForm">
+  <section id="track" class="wrap">
+    <div class="sec-head rv"><h2 data-t="track_title"></h2><p data-t="track_sub"></p></div>
+    <form class="card rv" id="trackForm" style="max-width:640px;margin:0 auto">
       <div class="row">
         <input name="code" required maxlength="40" data-ph="track_ph" style="direction:ltr">
-        <button class="btn pri" type="submit" style="flex:none" data-t="track_btn"></button>
+        <button class="btn pri" type="submit" style="flex:none;min-width:0" data-t="track_btn"></button>
       </div>
       <div id="trackOut"></div>
     </form>
   </section>
 </main>
 
-<footer><div class="wrap"><span id="copy"></span></div></footer>
+<footer><div class="wrap"><div id="copy"></div><div id="footContact" style="margin-top:6px"></div></div></footer>
 
 <div class="modal" id="orderModal">
   <form class="card" id="orderForm">
     <h3 id="orderTitle"></h3>
-    <div class="muted" id="orderPrice"></div>
+    <div><span class="price" id="orderPrice"></span><span class="old" id="orderOld"></span></div>
     <div class="row">
       <div><label class="req" data-t="f_name"></label><input name="name" required maxlength="100" autocomplete="name"></div>
       <div><label class="req" data-t="f_email"></label><input name="email" type="email" required maxlength="150" autocomplete="email"></div>
@@ -123,15 +171,15 @@
     <label data-t="f_notes"></label><textarea name="message" maxlength="4000" style="min-height:80px"></textarea>
     <p class="muted" data-t="order_note"></p>
     <div class="row" style="justify-content:flex-end">
-      <button class="btn ghost" type="button" data-close style="flex:none" data-t="cancel"></button>
-      <button class="btn pri" type="submit" style="flex:none" data-t="confirm_order"></button>
+      <button class="btn ghost" type="button" data-close style="flex:none;min-width:0" data-t="cancel"></button>
+      <button class="btn pri" type="submit" style="flex:none;min-width:0" data-t="confirm_order"></button>
     </div>
   </form>
 </div>
 
 <div class="modal" id="doneModal">
   <div class="card success">
-    <div style="font-size:2.5rem">✅</div>
+    <div style="font-size:3rem">🎉</div>
     <h3 data-t="done_title"></h3>
     <p class="muted" data-t="done_sub"></p>
     <p><span class="code" id="doneCode"></span></p>
@@ -139,42 +187,63 @@
   </div>
 </div>
 
-<a class="wa" id="waBtn" target="_blank" rel="noopener" style="display:none" aria-label="WhatsApp">💬</a>
+<div class="fabs">
+  <a class="fab wa" id="waBtn" target="_blank" rel="noopener" style="display:none" aria-label="WhatsApp">💬</a>
+  <a class="fab call" id="callBtn" aria-label="Call">📞</a>
+</div>
 <div id="toast"></div>
 
 <script type="module">
-import { firebaseConfig, DEFAULT_NOTIFY_EMAIL, SDK } from "./firebase-config.js";
+import { firebaseConfig, DEFAULT_NOTIFY_EMAIL, DEFAULT_PHONE, SDK } from "./firebase-config.js";
 const { initializeApp } = await import(`${SDK}/firebase-app.js`);
 const { getFirestore, collection, doc, getDoc, addDoc, onSnapshot, serverTimestamp } = await import(`${SDK}/firebase-firestore.js`);
 
 const db = getFirestore(initializeApp(firebaseConfig));
 
 const D = {
-  nav_shop:["المتجر","Shop"], nav_custom:["اطلب تصميمك","Custom request"], nav_support:["الدعم","Support"], nav_track:["تتبع طلبك","Track order"],
-  hero_title:["مواقع، تصاميم إنستغرام وإعلانات فيديو لمشروعك","Websites, Instagram designs & video ads for your business"],
-  hero_sub:["اشترِ تصميمًا جاهزًا أو صف فكرتك ونحن ننفذها لك. نرد على طلبك بأسرع وقت.","Buy a ready-made design or describe your idea and we'll build it. We reply to every request fast."],
-  hero_cta1:["تصفح المنتجات","Browse products"], hero_cta2:["اطلب تصميمًا خاصًا","Request a custom design"],
-  cat_all:["الكل","All"], cat_website:["مواقع إلكترونية","Websites"], cat_instagram:["تصاميم منشورات إنستغرام","Instagram post designs"], cat_video:["إعلانات فيديو","Video ads"], cat_other:["أخرى","Other"],
-  srv_website:["مواقع جاهزة أو مخصصة، سريعة ومتجاوبة مع الجوال.","Ready-made or custom sites, fast and mobile-friendly."],
-  srv_instagram:["منشورات وقصص بتصميم احترافي يناسب هويتك.","Posts and stories designed to match your brand."],
-  srv_video:["إعلانات فيديو قصيرة لإنستغرام وتيك توك.","Short video ads for Instagram and TikTok."],
-  shop_title:["المتجر","Shop"], shop_sub:["اختر المنتج واطلبه مباشرة، وسنتواصل معك لإتمام الطلب.","Pick a product and order it — we'll contact you to complete it."],
-  loading:["جارٍ التحميل…","Loading…"], no_products:["لا توجد منتجات في هذا القسم حاليًا. يمكنك طلب تصميم خاص.","No products here yet. You can send a custom request."],
-  in_stock:["متوفر: {n}","In stock: {n}"], available:["متوفر","Available"], out_stock:["نفد","Sold out"], order_now:["اطلب الآن","Order now"],
-  custom_title:["اطلب تصميمك الخاص","Request a custom design"], custom_sub:["صف ما تريده بالتفصيل وسيصلنا طلبك فورًا على البريد.","Describe what you want and your request reaches us by email instantly."],
+  nav_services:["خدماتنا","Services"], nav_shop:["العروض","Offers"], nav_how:["كيف نعمل","How it works"], nav_custom:["اطلب تصميمك","Custom request"], nav_support:["الدعم","Support"], nav_track:["تتبع طلبك","Track order"],
+  call_us:["اتصل بنا","Call us"],
+  hero_pill:["نستقبل طلبات جديدة الآن","Now taking new orders"],
+  hero_t1:["حوّل فكرتك إلى","Turn your idea into"], hero_t2:["مشروع يبيع","a brand that sells"],
+  hero_sub:["مواقع إلكترونية احترافية، تصاميم إنستغرام تلفت الأنظار، وإعلانات فيديو تجذب العملاء — جاهزة أو مصممة خصيصًا لك.","Professional websites, eye-catching Instagram designs and video ads that bring customers — ready-made or made just for you."],
+  hero_cta1:["تصفح العروض","See the offers"], hero_cta2:["اطلب تصميمك الآن","Request your design"],
+  chip1:["تسليم سريع","Fast delivery"], chip2:["تعديلات مجانية","Free revisions"], chip3:["الدفع بعد التأكيد","Pay after confirmation"],
+  marquee:[["مواقع إلكترونية","صفحات هبوط","متاجر","منشورات إنستغرام","قصص","هوية بصرية","إعلانات فيديو","ريلز","تيك توك"],["Websites","Landing pages","Stores","Instagram posts","Stories","Brand identity","Video ads","Reels","TikTok"]],
+  srv_kicker:["ماذا نقدم","What we do"], srv_title:["كل ما يحتاجه مشروعك للظهور والبيع","Everything your business needs to stand out and sell"], srv_sub:["اختر الخدمة، تصفح العروض الجاهزة أو اطلب تصميمًا خاصًا.","Pick a service, browse ready-made offers or request a custom design."],
+  cat_all:["الكل","All"], cat_website:["مواقع إلكترونية","Websites"], cat_instagram:["تصاميم إنستغرام","Instagram designs"], cat_video:["إعلانات فيديو","Video ads"], cat_other:["أخرى","Other"],
+  srv_website:["مواقع سريعة ومتجاوبة مع الجوال، مصممة لتحويل الزوار إلى عملاء.","Fast, mobile-friendly sites built to turn visitors into customers."],
+  srv_instagram:["منشورات وقصص بتصميم احترافي بهوية مشروعك ترفع التفاعل.","On-brand posts and stories that boost engagement."],
+  srv_video:["إعلانات فيديو قصيرة وجذابة لإنستغرام وتيك توك وسناب.","Short, punchy video ads for Instagram, TikTok and Snapchat."],
+  see_offers:["شاهد العروض","See offers"], custom_it:["اطلب خاص","Custom"],
+  shop_kicker:["العروض","Offers"], shop_title:["اختر عرضك واطلبه بضغطة","Pick an offer and order in one click"], shop_sub:["الكمية محدودة — اطلب الآن وسنتواصل معك لإتمام الطلب.","Limited quantities — order now and we'll contact you to complete it."],
+  loading:["جارٍ التحميل…","Loading…"], no_products:["لا توجد عروض في هذا القسم حاليًا — اطلب تصميمك الخاص وسنرد عليك بسرعة.","No offers here yet — send a custom request and we'll reply fast."],
+  in_stock:["متوفر: {n}","In stock: {n}"], last_n:["🔥 باقي {n} فقط!","🔥 Only {n} left!"], available:["متوفر","Available"], out_stock:["نفد","Sold out"], order_now:["اطلب الآن","Order now"],
+  popular:["⭐ الأكثر طلبًا","⭐ Most popular"], save_pct:["وفّر {n}%","Save {n}%"],
+  how_kicker:["خطوات بسيطة","Simple steps"], how_title:["من الفكرة إلى التسليم في 4 خطوات","From idea to delivery in 4 steps"],
+  s1t:["اختر أو صف طلبك","Choose or describe"], s1d:["اختر عرضًا جاهزًا أو اكتب فكرتك بالتفصيل.","Pick a ready offer or describe your idea."],
+  s2t:["نتواصل معك","We contact you"], s2d:["نراجع طلبك ونؤكد السعر والمدة معك.","We review it and confirm price and timing."],
+  s3t:["نبدأ التنفيذ","We build it"], s3d:["فريقنا ينفذ التصميم ويشاركك التقدم.","Our team builds it and keeps you updated."],
+  s4t:["استلم وانطلق","Receive & launch"], s4d:["تستلم العمل النهائي مع التعديلات التي تحتاجها.","Get the final work with the revisions you need."],
+  why_kicker:["لماذا نحن","Why us"], why_title:["تصميم يجذب، ونتائج تُرى","Design that attracts, results you can see"],
+  f1t:["سرعة في التنفيذ","Fast turnaround"], f1d:["نلتزم بالموعد المتفق عليه.","We keep the agreed deadline."],
+  f2t:["تصميم يبيع","Design that sells"], f2d:["كل تصميم مبني لجذب العميل ودفعه للشراء.","Every design is made to attract and convert."],
+  f3t:["تعديلات مجانية","Free revisions"], f3d:["نعدّل حتى يرضيك العمل.","We revise until you're happy."],
+  f4t:["دعم مستمر","Ongoing support"], f4d:["فريق الدعم معك قبل التسليم وبعده.","Support before and after delivery."],
+  band_title:["جاهز تبدأ مشروعك؟","Ready to start your project?"], band_sub:["أرسل طلبك الآن أو اتصل بنا مباشرة.","Send your request now or call us directly."],
+  custom_kicker:["طلب خاص","Custom request"], custom_title:["صف فكرتك ونحن ننفذها","Describe your idea, we'll make it real"], custom_sub:["كلما كتبت تفاصيل أكثر، كان العرض أدق وأسرع.","The more detail you give, the faster and more accurate our quote."],
   f_service:["نوع الخدمة","Service"], f_name:["الاسم","Name"], f_email:["البريد الإلكتروني","Email"], f_phone:["رقم الجوال / واتساب","Phone / WhatsApp"],
   f_budget:["الميزانية المتوقعة","Expected budget"], f_deadline:["موعد التسليم المطلوب","Wanted by"], f_describe:["وصف الطلب","Describe your request"],
   f_describe_ph:["مثال: موقع لمطعم بثلاث صفحات، ألوان داكنة، قائمة طعام وحجز طاولات…","e.g. A 3-page restaurant site, dark colours, menu and table booking…"],
   f_links:["روابط أمثلة أعجبتك (اختياري)","Example links you like (optional)"], f_links_ph:["https://…","https://…"],
   f_message:["رسالتك","Your message"], f_notes:["ملاحظات (اختياري)","Notes (optional)"],
   send_request:["إرسال الطلب","Send request"], send:["إرسال","Send"], sending:["جارٍ الإرسال…","Sending…"],
-  support_title:["الدعم الفني وخدمة العملاء","Customer support"], support_sub:["إجابات سريعة للأسئلة الشائعة، أو راسلنا مباشرة.","Quick answers to common questions, or message us directly."],
-  contact_line:["أو تواصل معنا عبر: {c}","Or reach us at: {c}"],
+  sup_kicker:["نحن هنا لمساعدتك","We're here to help"], support_title:["الدعم الفني وخدمة العملاء","Customer support"], support_sub:["إجابات سريعة، أو تواصل معنا مباشرة.","Quick answers, or reach us directly."],
+  c_phone:["اتصل بنا","Call us"], c_wa:["واتساب","WhatsApp"], c_email:["البريد الإلكتروني","Email"],
   track_title:["تتبع طلبك","Track your request"], track_sub:["أدخل رقم الطلب الذي ظهر لك بعد الإرسال.","Enter the request number you got after sending."],
   track_ph:["رقم الطلب","Request number"], track_btn:["تتبع","Track"], not_found:["لم يتم العثور على الطلب","Request not found"],
   status:["الحالة","Status"], reply:["رد الفريق","Our reply"], quote:["السعر المقترح","Quoted price"],
   "st.new":["جديد","New"], "st.in_progress":["قيد التنفيذ","In progress"], "st.confirmed":["مؤكد","Confirmed"], "st.done":["مكتمل","Completed"], "st.cancelled":["ملغي","Cancelled"],
-  order_note:["الدفع يتم بعد تأكيد الطلب من فريقنا.","Payment is arranged after our team confirms your order."],
+  order_note:["لا تدفع الآن — نتواصل معك لتأكيد الطلب ثم نرسل طرق الدفع.","Don't pay now — we'll contact you to confirm, then send payment options."],
   cancel:["إلغاء","Cancel"], confirm_order:["تأكيد الطلب","Place order"], ok:["حسنًا","OK"],
   done_title:["تم استلام طلبك!","Request received!"], done_sub:["احتفظ برقم الطلب لتتبعه، وسنتواصل معك قريبًا.","Keep this number to track it — we'll be in touch soon."],
   error:["حدث خطأ، حاول مرة أخرى","Something went wrong, please try again"], copy:["جميع الحقوق محفوظة","All rights reserved"],
@@ -188,13 +257,14 @@ const D = {
 
 let L = (() => { try { return localStorage.getItem("shop-lang") || "ar"; } catch { return "ar"; } })();
 let PRODUCTS = [], CAT = "all", CURRENT = null;
-let S = { siteName_ar: "استوديو ديجيتال", siteName_en: "Digital Studio", notifyEmail: DEFAULT_NOTIFY_EMAIL, emailOn: true, currency: "SAR", whatsapp: "", supportEmail: "" };
+let S = { siteName_ar: "استوديو ديجيتال", siteName_en: "Digital Studio", notifyEmail: DEFAULT_NOTIFY_EMAIL, emailOn: true, currency: "SAR", phone: DEFAULT_PHONE, whatsapp: "", supportEmail: "", announce_ar: "", announce_en: "" };
 const ICON = { website: "🌐", instagram: "📸", video: "🎬", other: "✨" };
 const $ = s => document.querySelector(s);
 const t = (k, v = {}) => { const e = D[k]; let s = e ? e[L === "ar" ? 0 : 1] : k; for (const x in v) s = s.replace(`{${x}}`, v[x]); return s; };
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 const money = n => new Intl.NumberFormat(L === "ar" ? "ar" : "en", { style: "currency", currency: S.currency || "SAR", maximumFractionDigits: 2 }).format(n || 0);
 const pick = (o, k) => (L === "ar" ? o[k + "_ar"] || o[k + "_en"] : o[k + "_en"] || o[k + "_ar"]) || "";
+const tel = () => "tel:" + String(S.phone || "").replace(/[^\d+]/g, "");
 function toast(m) { const el = $("#toast"); el.textContent = m; el.style.display = "block"; clearTimeout(toast.h); toast.h = setTimeout(() => el.style.display = "none", 3500); }
 
 function applyLang() {
@@ -204,36 +274,52 @@ function applyLang() {
   $("#langBtn").textContent = L === "ar" ? "English" : "العربية";
   const name = L === "ar" ? S.siteName_ar : S.siteName_en;
   $("#siteName").textContent = name; document.title = name;
-  $("#copy").textContent = `© ${new Date().getFullYear()} ${name} — ${t("copy")}`;
+  const ann = L === "ar" ? S.announce_ar : S.announce_en;
+  $("#announce").textContent = ann || ""; $("#announce").style.display = ann ? "block" : "none";
+  const words = D.marquee[L === "ar" ? 0 : 1]; $("#marquee").innerHTML = [...words, ...words].map(w => `<span>${esc(w)}</span>`).join("");
   $("#faq").innerHTML = D.faq.map(f => { const [q, a] = f[L === "ar" ? 0 : 1]; return `<details class="faq"><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`; }).join("");
-  const contacts = [S.supportEmail && `<a href="mailto:${esc(S.supportEmail)}">${esc(S.supportEmail)}</a>`, S.whatsapp && `<a href="https://wa.me/${esc(S.whatsapp)}" target="_blank" rel="noopener">WhatsApp</a>`].filter(Boolean);
-  $("#contactLine").innerHTML = contacts.length ? t("contact_line", { c: contacts.join(" · ") }) : "";
-  const wa = $("#waBtn"); wa.style.display = S.whatsapp ? "grid" : "none"; if (S.whatsapp) wa.href = `https://wa.me/${S.whatsapp}`;
+  const wa = String(S.whatsapp || "").replace(/\D/g, "");
+  $("#contactCard").innerHTML = [
+    S.phone && `<a href="${tel()}"><span>📞</span><div>${t("c_phone")}<small dir="ltr">${esc(S.phone)}</small></div></a>`,
+    wa && `<a href="https://wa.me/${wa}" target="_blank" rel="noopener"><span>💬</span><div>${t("c_wa")}<small dir="ltr">+${esc(wa)}</small></div></a>`,
+    S.supportEmail && `<a href="mailto:${esc(S.supportEmail)}"><span>✉️</span><div>${t("c_email")}<small>${esc(S.supportEmail)}</small></div></a>`
+  ].filter(Boolean).join("");
+  for (const id of ["#hdrCall", "#callBtn", "#bandCall"]) $(id).href = tel();
+  $("#callBtn").style.display = S.phone ? "grid" : "none";
+  $("#bandPhone").textContent = S.phone || ""; $("#bandPhone").dir = "ltr";
+  $("#waBtn").style.display = wa ? "grid" : "none"; if (wa) $("#waBtn").href = `https://wa.me/${wa}`;
+  $("#copy").textContent = `© ${new Date().getFullYear()} ${name} — ${t("copy")}`;
+  $("#footContact").innerHTML = S.phone ? `<a href="${tel()}" dir="ltr">📞 ${esc(S.phone)}</a>` : "";
   renderTabs(); renderProducts();
 }
 $("#langBtn").onclick = () => { L = L === "ar" ? "en" : "ar"; try { localStorage.setItem("shop-lang", L); } catch {} applyLang(); };
+
+document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => { CAT = b.dataset.go; renderTabs(); renderProducts(); $("#shop").scrollIntoView(); });
+document.querySelectorAll("[data-req]").forEach(b => b.onclick = () => { $("#customForm").service.value = b.dataset.req; $("#custom").scrollIntoView(); });
 
 function renderTabs() {
   $("#tabs").innerHTML = ["all", "website", "instagram", "video"].map(c => `<button class="${c === CAT ? "on" : ""}" data-c="${c}">${t("cat_" + c)}</button>`).join("");
   $("#tabs").querySelectorAll("button").forEach(b => b.onclick = () => { CAT = b.dataset.c; renderTabs(); renderProducts(); });
 }
 function stockBadge(p) {
-  if (p.stock === null || p.stock === undefined || p.stock === "") return `<span class="bdg ok">${t("available")}</span>`;
+  if (typeof p.stock !== "number") return `<span class="bdg ok">${t("available")}</span>`;
   if (p.stock <= 0) return `<span class="bdg bad">${t("out_stock")}</span>`;
-  return `<span class="bdg ${p.stock <= 3 ? "warn" : "ok"}">${t("in_stock", { n: p.stock })}</span>`;
+  return p.stock <= 3 ? `<span class="bdg warn">${t("last_n", { n: p.stock })}</span>` : `<span class="bdg ok">${t("in_stock", { n: p.stock })}</span>`;
 }
 function renderProducts() {
   const list = PRODUCTS.filter(p => p.active !== false && (CAT === "all" || p.category === CAT));
-  if (!list.length) { $("#products").innerHTML = `<div class="muted">${t("no_products")}</div>`; return; }
+  if (!list.length) { $("#products").innerHTML = `<div class="card muted" style="text-align:center;grid-column:1/-1">${t("no_products")}</div>`; return; }
   $("#products").innerHTML = list.map(p => {
     const sold = typeof p.stock === "number" && p.stock <= 0;
-    return `<article class="card prod">
+    const off = p.oldPrice > p.price ? Math.round((1 - p.price / p.oldPrice) * 100) : 0;
+    return `<article class="card prod${p.featured ? " featured" : ""}">
+      ${p.featured ? `<span class="ribbon">${t("popular")}</span>` : ""}${off ? `<span class="off">${t("save_pct", { n: off })}</span>` : ""}
       <div class="img">${p.image ? `<img src="${esc(p.image)}" alt="" loading="lazy">` : ICON[p.category] || "✨"}</div>
       <div class="body">
         <h3>${esc(pick(p, "name"))}</h3>
         <p>${esc(pick(p, "desc"))}</p>
-        <div class="meta"><span class="price">${money(p.price)}</span>${stockBadge(p)}</div>
-        <button class="btn pri" data-id="${p.id}" ${sold ? "disabled" : ""}>${sold ? t("out_stock") : t("order_now")}</button>
+        <div class="meta"><div><span class="price">${money(p.price)}</span>${off ? `<span class="old">${money(p.oldPrice)}</span>` : ""}</div>${stockBadge(p)}</div>
+        <button class="btn ${p.featured ? "hot" : "pri"}" data-id="${p.id}" ${sold ? "disabled" : ""}>${sold ? t("out_stock") : t("order_now")}</button>
       </div></article>`;
   }).join("");
   $("#products").querySelectorAll("button[data-id]").forEach(b => b.onclick = () => openOrder(b.dataset.id));
@@ -247,6 +333,7 @@ function openOrder(id) {
   CURRENT = PRODUCTS.find(p => p.id === id); if (!CURRENT) return;
   $("#orderTitle").textContent = pick(CURRENT, "name");
   $("#orderPrice").textContent = money(CURRENT.price);
+  $("#orderOld").textContent = CURRENT.oldPrice > CURRENT.price ? money(CURRENT.oldPrice) : "";
   openModal("#orderModal");
 }
 
@@ -302,10 +389,14 @@ $("#trackForm").onsubmit = async e => {
   } catch { out.innerHTML = `<p class="muted">${t("not_found")}</p>`; }
 };
 
+// Fade sections in as they scroll into view
+const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 }) : null;
+document.querySelectorAll(".rv").forEach(el => io ? io.observe(el) : el.classList.add("in"));
+
 applyLang();
 onSnapshot(doc(db, "shop_settings", "site"), s => { if (s.exists()) S = { ...S, ...s.data() }; applyLang(); }, () => {});
 onSnapshot(collection(db, "shop_products"), snap => {
-  PRODUCTS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.order ?? 999) - (b.order ?? 999));
+  PRODUCTS = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || (a.order ?? 999) - (b.order ?? 999));
   renderProducts();
 }, err => { console.error(err); $("#products").innerHTML = `<div class="muted">${t("error")}</div>`; });
 </script>
